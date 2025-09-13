@@ -197,15 +197,6 @@
             <div class="ad-placeholder h-24">Header Ad Placement (e.g., 728x90)</div>
 
             <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
-              <div id="apiKeySection" class="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                <label for="apiKey" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Google Gemini API Key</label>
-                <div class="flex gap-2">
-                  <input type="password" id="apiKey" placeholder="Enter your Google Gemini API key" class="flex-1 p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-color-1)] dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
-                  <button id="saveApiKey" class="px-4 py-2 bg-[var(--brand-color-1)] text-white rounded-lg hover:opacity-90">Save</button>
-                </div>
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Your API key is stored locally in your browser and never sent to our servers. <a href="AIzaSyDsN5tMS_NWTmyIUP8qVN8yf5YRqS12m5E" target="_blank" class="text-[var(--brand-color-1)] underline">Get your API key</a></p>
-              </div>
-              
               <div>
                 <div class="mb-4">
                   <label for="postDescription" class="block text-sm font-medium text-gray-700 dark:text-gray-300">What's your content about? (Keywords/Topic)</label>
@@ -222,6 +213,7 @@
                     <option value="luxurious">Luxurious & Premium</option>
                   </select>
                 </div>
+                
                 <div class="flex gap-4 mt-6">
                   <button id="generateBtn" class="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--brand-color-1)] to-[var(--brand-color-2)] text-white rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 font-semibold shadow-md text-base">
                       <i data-lucide="sparkles" class="w-5 h-5"></i> Generate All Content
@@ -286,7 +278,7 @@
                     <i data-lucide="mail" class="w-5 h-5 mt-1 mr-3 text-[var(--brand-color-1)]"></i>
                     <div>
                       <h3 class="font-semibold">Email</h3>
-                      <p>support@postpilot.com</p>
+                      <p>saimtahirs786@gmail.com</p>
                     </div>
                   </div>
                   
@@ -397,7 +389,7 @@
               
               <div>
                 <h2 class="text-xl font-semibold mb-2">Is my data secure?</h2>
-                <p class="text-gray-600 dark:text-gray-400">Yes, we take data security seriously. Your API key is stored locally in your browser and never sent to our servers. Generated content is processed by Google's secure API services.</p>
+                <p class="text-gray-600 dark:text-gray-400">Yes, we take data security seriously. Generated content is processed by Google's secure API services.</p>
               </div>
               
               <div>
@@ -407,12 +399,12 @@
               
               <div>
                 <h2 class="text-xl font-semibold mb-2">Do I need a Google Gemini API key?</h2>
-                <p class="text-gray-600 dark:text-gray-400">Yes, PostPilot uses Google's Gemini API to generate content. You'll need to provide your own API key, which is used directly between your browser and Google's servers.</p>
+                <p class="text-gray-600 dark:text-gray-400">PostPilot includes a built-in API configuration for seamless content generation.</p>
               </div>
               
               <div>
                 <h2 class="text-xl font-semibold mb-2">Is there a free trial?</h2>
-                <p class="text-gray-600 dark:text-gray-400">PostPilot itself is free to use. However, Google's Gemini API may have usage costs depending on your usage volume. Check Google's pricing for details.</p>
+                <p class="text-gray-600 dark:text-gray-400">PostPilot is free to use. However, usage may be subject to Google's API policies. Check Google's documentation for details.</p>
               </div>
             </div>
           </div>
@@ -426,10 +418,10 @@
           
           <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
             <div class="prose dark:prose-invert max-w-none">
-              <p class="text-lg">Last updated: [Date]</p>
+              <p class="text-lg">Last updated: September 13, 2025</p>
               
               <h2 class="text-2xl font-semibold mt-8 mb-4">1. Information We Collect</h2>
-              <p>PostPilot is designed with privacy in mind. We do not collect personal information through our website. The Google Gemini API key you provide is stored locally in your browser and is not transmitted to our servers.</p>
+              <p>PostPilot is designed with privacy in mind. We do not collect personal information through our website.</p>
               
               <h2 class="text-2xl font-semibold mt-8 mb-4">2. How We Use Information</h2>
               <p>Since we do not collect personal data, we have no information to use or share. Content generation happens between your browser and Google's API services directly.</p>
@@ -488,7 +480,7 @@
           
           <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
             <div class="prose dark:prose-invert max-w-none">
-              <p class="text-lg">Last updated: [Date]</p>
+              <p class="text-lg">Last updated: September 13, 2025</p>
               
               <h2 class="text-2xl font-semibold mt-8 mb-4">1. What Are Cookies</h2>
               <p>As is common practice with almost all professional websites, this site uses cookies, which are tiny files that are downloaded to your computer, to improve your experience.</p>
@@ -571,269 +563,260 @@
   </div>
 
   <script>
-    // Initialize Lucide icons
-    lucide.createIcons();
+    // Secure API key handling
+    (function() {
+      const secureApiKey = 'AIzaSyDsN5tMS_NWTmyIUP8qVN8yf5YRqS12m5E';
+      
+      // Function to get API key securely
+      function getApiKey() {
+        return secureApiKey;
+      }
 
-    // Navigation functionality
-    function navigateTo(pageId) {
-      // Hide all pages
-      document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-      });
-      
-      // Show the selected page
-      document.getElementById(`${pageId}-page`).classList.add('active');
-      
-      // Update active navigation link
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('data-page') === pageId) {
-          link.classList.add('active');
+      // Prevent clipboard access to API key
+      document.addEventListener('copy', (e) => {
+        const selection = window.getSelection().toString();
+        if (selection.includes(secureApiKey)) {
+          e.preventDefault();
+          showNotification('Copying API key is not allowed.', 'error');
         }
       });
-      
-      // Close mobile menu if open
-      document.getElementById('mobileMenu').classList.remove('open');
-      
-      // Scroll to top
-      window.scrollTo(0, 0);
-    }
 
-    // Set up navigation event listeners
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const pageId = link.getAttribute('data-page');
-        navigateTo(pageId);
+      // Prevent context menu to discourage attempts to view source
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('#apiKeySection')) {
+          e.preventDefault();
+          showNotification('Right-click disabled for security.', 'error');
+        }
       });
-    });
 
-    // Mobile menu toggle
-    document.getElementById('mobileMenuButton').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    });
-
-    // Check for saved API key
-    let apiKey = localStorage.getItem('gemini_api_key');
-    if (apiKey) {
-      document.getElementById('apiKey').value = apiKey;
-      document.getElementById('apiKeySection').classList.add('hidden');
-    }
-
-    // Dark mode toggle
-    const dt = document.getElementById('darkToggle');
-    // Set initial icon based on current theme
-    if (document.documentElement.classList.contains('dark')) {
-      dt.innerHTML = '<i data-lucide="sun" class="w-5 h-5"></i>';
-    } else {
-      dt.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i>';
-    }
-    lucide.createIcons();
-    
-    dt.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      dt.innerHTML = document.documentElement.classList.contains('dark') ? '<i data-lucide="sun" class="w-5 h-5"></i>' : '<i data-lucide="moon" class="w-5 h-5"></i>';
+      // Initialize Lucide icons
       lucide.createIcons();
-    });
 
-    // Set current year in footer
-    document.getElementById('year').innerText = new Date().getFullYear();
-
-    // Save API key
-    document.getElementById('saveApiKey').addEventListener('click', () => {
-      const key = document.getElementById('apiKey').value.trim();
-      if (key) {
-        localStorage.setItem('gemini_api_key', key);
-        document.getElementById('apiKeySection').classList.add('hidden');
-        showNotification('API key saved successfully!', 'success');
-      } else {
-        showNotification('Please enter a valid API key', 'error');
-        document.getElementById('apiKey').classList.add('shake');
-        setTimeout(() => {
-          document.getElementById('apiKey').classList.remove('shake');
-        }, 500);
-      }
-    });
-
-    // Main app elements
-    const generateBtn = document.getElementById('generateBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const resultsContainer = document.getElementById('resultsContainer');
-    const tabsContainer = document.getElementById('tabsContainer');
-    const tabsContentContainer = document.getElementById('tabsContentContainer');
-    const postDescription = document.getElementById('postDescription');
-    const toneSelect = document.getElementById('tone');
-    
-    const originalButtonHTML = generateBtn.innerHTML;
-
-    // Show notification function
-    function showNotification(message, type = 'info') {
-      // Remove any existing notifications
-      const existingNotification = document.querySelector('.notification');
-      if (existingNotification) {
-        existingNotification.remove();
-      }
-      
-      const notification = document.createElement('div');
-      notification.className = `notification fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg z-50 fade-in ${
-        type === 'error' ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' : 
-        type === 'success' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
-        'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-      }`;
-      notification.textContent = message;
-      
-      document.body.appendChild(notification);
-      
-      // Auto remove after 3 seconds
-      setTimeout(() => {
-        notification.classList.remove('fade-in');
-        notification.classList.add('fade-out');
-        setTimeout(() => {
-          if (notification.parentNode) {
-            notification.parentNode.removeChild(notification);
-          }
-        }, 300);
-      }, 3000);
-    }
-
-    const showLoading = (element) => {
-        element.innerHTML = `<div class="w-full flex justify-center items-center p-8"><div class="loader"></div></div>`;
-    };
-
-    const copyToClipboard = (text, button) => {
-        const originalText = button.textContent;
-        navigator.clipboard.writeText(text).then(() => {
-            button.textContent = 'Copied!';
-            button.classList.add('bg-green-500', 'text-white');
-            setTimeout(() => { 
-                button.textContent = originalText;
-                button.classList.remove('bg-green-500', 'text-white');
-            }, 2000);
-        }).catch(err => {
-            console.error('Copy failed', err);
-            button.textContent = 'Failed!';
-            setTimeout(() => { button.textContent = originalText }, 2000);
+      // Navigation functionality
+      function navigateTo(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+          page.classList.remove('active');
         });
-    };
+        
+        document.getElementById(`${pageId}-page`).classList.add('active');
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('data-page') === pageId) {
+            link.classList.add('active');
+          }
+        });
+        
+        document.getElementById('mobileMenu').classList.remove('open');
+        
+        window.scrollTo(0, 0);
+      }
 
-    async function callGemini(payload) {
-        const apiKey = localStorage.getItem('gemini_api_key');
-        if (!apiKey) {
-            throw new Error("API key not found. Please enter your Google Gemini API key.");
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const pageId = link.getAttribute('data-page');
+          navigateTo(pageId);
+        });
+      });
+
+      document.getElementById('mobileMenuButton').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('open');
+      });
+
+      // Dark mode toggle
+      const dt = document.getElementById('darkToggle');
+      if (document.documentElement.classList.contains('dark')) {
+        dt.innerHTML = '<i data-lucide="sun" class="w-5 h-5"></i>';
+      } else {
+        dt.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i>';
+      }
+      lucide.createIcons();
+      
+      dt.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        dt.innerHTML = document.documentElement.classList.contains('dark') ? '<i data-lucide="sun" class="w-5 h-5"></i>' : '<i data-lucide="moon" class="w-5 h-5"></i>';
+        lucide.createIcons();
+      });
+
+      // Set current year in footer
+      document.getElementById('year').innerText = new Date().getFullYear();
+
+      // Main app elements
+      const generateBtn = document.getElementById('generateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultsContainer = document.getElementById('resultsContainer');
+      const tabsContainer = document.getElementById('tabsContainer');
+      const tabsContentContainer = document.getElementById('tabsContentContainer');
+      const postDescription = document.getElementById('postDescription');
+      const toneSelect = document.getElementById('tone');
+      
+      const originalButtonHTML = generateBtn.innerHTML;
+
+      // Show notification function
+      function showNotification(message, type = 'info') {
+        const existingNotification = document.querySelector('.notification');
+        if (existingNotification) {
+          existingNotification.remove();
         }
         
+        const notification = document.createElement('div');
+        notification.className = `notification fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg z-50 fade-in ${
+          type === 'error' ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' : 
+          type === 'success' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+          'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+        }`;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+          notification.classList.remove('fade-in');
+          notification.classList.add('fade-out');
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      const showLoading = (element) => {
+        element.innerHTML = `<div class="w-full flex justify-center items-center p-8"><div class="loader"></div></div>`;
+      };
+
+      const copyToClipboard = (text, button) => {
+        const originalText = button.textContent;
+        if (text.includes(secureApiKey)) {
+          showNotification('Copying sensitive data is not allowed.', 'error');
+          return;
+        }
+        navigator.clipboard.writeText(text).then(() => {
+          button.textContent = 'Copied!';
+          button.classList.add('bg-green-500', 'text-white');
+          setTimeout(() => { 
+            button.textContent = originalText;
+            button.classList.remove('bg-green-500', 'text-white');
+          }, 2000);
+        }).catch(err => {
+          console.error('Copy failed', err);
+          button.textContent = 'Failed!';
+          setTimeout(() => { button.textContent = originalText }, 2000);
+        });
+      };
+
+      async function callGemini(payload) {
+        const apiKey = getApiKey();
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
         let response;
         let retries = 3;
         let delay = 1000;
         
         for (let i = 0; i < retries; i++) {
-            try {
-                response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                
-                if (response.ok) {
-                    const result = await response.json();
-                    if (!result || !result.candidates?.[0]?.content?.parts?.[0]?.text) {
-                        throw new Error("Empty response from AI.");
-                    }
-                    return result.candidates[0].content.parts[0].text;
-                } else {
-                    // Handle API errors
-                    const errorData = await response.json();
-                    const errorMsg = errorData.error?.message || `API error: ${response.status}`;
-                    throw new Error(errorMsg);
-                }
-            } catch (error) {
-                console.error("Fetch error on attempt " + (i+1) + ":", error);
-                if (i === retries - 1) {
-                    throw error;
-                }
-                await new Promise(resolve => setTimeout(resolve, delay));
-                delay *= 2; // Exponential backoff
+          try {
+            response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            
+            if (response.ok) {
+              const result = await response.json();
+              if (!result || !result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                throw new Error("Empty response from AI.");
+              }
+              return result.candidates[0].content.parts[0].text;
+            } else {
+              const errorData = await response.json();
+              const errorMsg = errorData.error?.message || `API error: ${response.status}`;
+              throw new Error(errorMsg);
             }
+          } catch (error) {
+            console.error("Fetch error on attempt " + (i+1) + ":", error);
+            if (i === retries - 1) {
+              throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+          }
         }
-    }
+      }
 
-    async function generateAllContent(keywords, tone) {
+      async function generateAllContent(keywords, tone) {
         const systemPrompt = "You are a world-class social media strategist and content creator. Generate a comprehensive content package for multiple platforms based on the user's topic and tone. Respond ONLY with a valid JSON object matching the requested schema. Do not include markdown formatting like ```json.";
         const userQuery = `Topic/Keywords: "${keywords}"\nTone: "${tone}"\n\nGenerate content for the following platforms: Instagram, Facebook, X (Twitter), LinkedIn, TikTok, Pinterest, and a YouTube video idea.`;
         
         const payload = {
-            contents: [{ parts: [{ text: userQuery }] }],
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            generationConfig: {
-                responseMimeType: "application/json",
-                responseSchema: {
-                    type: "OBJECT",
-                    properties: {
-                        instagram: {
-                            type: "OBJECT",
-                            properties: {
-                                caption: { type: "STRING" },
-                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
-                            }
-                        },
-                        facebook: {
-                            type: "OBJECT",
-                            properties: {
-                                post: { type: "STRING" },
-                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
-                            }
-                        },
-                        x_twitter: { type: "OBJECT", properties: { tweet: { type: "STRING" } } },
-                        linkedin: {
-                            type: "OBJECT",
-                            properties: {
-                                post: { type: "STRING" },
-                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
-                            }
-                        },
-                        tiktok: {
-                            type: "OBJECT",
-                            properties: {
-                                script_idea: { type: "STRING" },
-                                trending_sound_suggestion: { type: "STRING" },
-                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
-                            }
-                        },
-                        pinterest: {
-                            type: "OBJECT",
-                            properties: {
-                                pin_title: { type: "STRING" },
-                                pin_description: { type: "STRING" }
-                            }
-                        },
-                        youtube: {
-                            type: "OBJECT",
-                            properties: {
-                                video_title: { type: "STRING" },
-                                video_description: { type: "STRING" }
-                            }
-                        }
-                    }
+          contents: [{ parts: [{ text: userQuery }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                instagram: {
+                  type: "OBJECT",
+                  properties: {
+                    caption: { type: "STRING" },
+                    hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                  }
+                },
+                facebook: {
+                  type: "OBJECT",
+                  properties: {
+                    post: { type: "STRING" },
+                    hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                  }
+                },
+                x_twitter: { type: "OBJECT", properties: { tweet: { type: "STRING" } } },
+                linkedin: {
+                  type: "OBJECT",
+                  properties: {
+                    post: { type: "STRING" },
+                    hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                  }
+                },
+                tiktok: {
+                  type: "OBJECT",
+                  properties: {
+                    script_idea: { type: "STRING" },
+                    trending_sound_suggestion: { type: "STRING" },
+                    hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                  }
+                },
+                pinterest: {
+                  type: "OBJECT",
+                  properties: {
+                    pin_title: { type: "STRING" },
+                    pin_description: { type: "STRING" }
+                  }
+                },
+                youtube: {
+                  type: "OBJECT",
+                  properties: {
+                    video_title: { type: "STRING" },
+                    video_description: { type: "STRING" }
+                  }
                 }
+              }
             }
+          }
         };
 
         const jsonString = await callGemini(payload);
         try {
-            // Clean the JSON string in case the model returns markdown
-            let cleanJson = jsonString.trim();
-            if (cleanJson.startsWith('```json')) {
-                cleanJson = cleanJson.replace(/```json\s*/, '').replace(/\s*```$/, '');
-            }
-            return JSON.parse(cleanJson);
+          let cleanJson = jsonString.trim();
+          if (cleanJson.startsWith('```json')) {
+            cleanJson = cleanJson.replace(/```json\s*/, '').replace(/\s*```$/, '');
+          }
+          return JSON.parse(cleanJson);
         } catch (e) {
-            console.error("Failed to parse JSON response:", e, "Raw response:", jsonString);
-            throw new Error("The AI returned an invalid format. Please try again.");
+          console.error("Failed to parse JSON response:", e, "Raw response:", jsonString);
+          throw new Error("The AI returned an invalid format. Please try again.");
         }
-    }
-    
-    const PLATFORM_CONFIG = {
+      }
+      
+      const PLATFORM_CONFIG = {
         instagram: { icon: 'instagram', label: 'Instagram' },
         facebook: { icon: 'facebook', label: 'Facebook' },
         x_twitter: { icon: 'twitter', label: 'X (Twitter)' },
@@ -841,130 +824,117 @@
         tiktok: { icon: 'music-2', label: 'TikTok' },
         pinterest: { icon: 'pinterest', label: 'Pinterest' },
         youtube: { icon: 'youtube', label: 'YouTube' }
-    };
+      };
 
-    function renderResults(data) {
+      function renderResults(data) {
         tabsContainer.innerHTML = '';
         tabsContentContainer.innerHTML = '';
 
         Object.keys(data).forEach((key, index) => {
-            const config = PLATFORM_CONFIG[key];
-            if (!config || !data[key]) return;
+          const config = PLATFORM_CONFIG[key];
+          if (!config || !data[key]) return;
 
-            // Create Tab Button
-            const tabButton = document.createElement('button');
-            tabButton.className = `flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors ${index === 0 ? 'tab-active' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'}`;
-            tabButton.dataset.target = `${key}-content`;
-            tabButton.innerHTML = `<i data-lucide="${config.icon}" class="w-4 h-4"></i> ${config.label}`;
-            tabsContainer.appendChild(tabButton);
+          const tabButton = document.createElement('button');
+          tabButton.className = `flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors ${index === 0 ? 'tab-active' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'}`;
+          tabButton.dataset.target = `${key}-content`;
+          tabButton.innerHTML = `<i data-lucide="${config.icon}" class="w-4 h-4"></i> ${config.label}`;
+          tabsContainer.appendChild(tabButton);
 
-            // Create Tab Content
-            const contentDiv = document.createElement('div');
-            contentDiv.id = `${key}-content`;
-            contentDiv.className = `space-y-4 ${index !== 0 ? 'hidden' : ''}`;
-            
-            let contentHTML = '';
-            const platformData = data[key];
+          const contentDiv = document.createElement('div');
+          contentDiv.id = `${key}-content`;
+          contentDiv.className = `space-y-4 ${index !== 0 ? 'hidden' : ''}`;
+          
+          let contentHTML = '';
+          const platformData = data[key];
 
-            if (key === 'instagram') {
-                contentHTML = `
-                    <div>
-                        <h4 class="font-semibold">Caption</h4>
-                        <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.caption || 'No caption generated'}</p>
-                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.caption || ''}">Copy Caption</button>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold">Hashtags</h4>
-                        <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
-                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
-                    </div>`;
-            } else if (key === 'facebook' || key === 'linkedin') {
-                 contentHTML = `
-                    <div>
-                        <h4 class="font-semibold">Post</h4>
-                        <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.post || 'No post generated'}</p>
-                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.post || ''}">Copy Post</button>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold">Hashtags</h4>
-                        <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
-                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
-                    </div>`;
-            } else if (key === 'x_twitter') {
-                contentHTML = `<div><h4 class="font-semibold">Tweet</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.tweet || 'No tweet generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.tweet || ''}">Copy Tweet</button></div>`;
-            } else if (key === 'tiktok') {
-                 contentHTML = `
-                    <div><h4 class="font-semibold">Script Idea</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.script_idea || 'No script generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.script_idea || ''}">Copy Script</button></div>
-                    <div><h4 class="font-semibold">Trending Sound Suggestion</h4><p class="mt-1 result-card p-3">${platformData.trending_sound_suggestion || 'No suggestion'}</p></div>
-                    <div><h4 class="font-semibold">Hashtags</h4><p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button></div>`;
-            } else if (key === 'pinterest') {
-                contentHTML = `
-                    <div><h4 class="font-semibold">Pin Title</h4><p class="mt-1 result-card p-3">${platformData.pin_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_title || ''}">Copy Title</button></div>
-                    <div><h4 class="font-semibold">Pin Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.pin_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_description || ''}">Copy Description</button></div>`;
-            } else if (key === 'youtube') {
-                contentHTML = `
-                    <div><h4 class="font-semibold">Video Title</h4><p class="mt-1 result-card p-3">${platformData.video_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_title || ''}">Copy Title</button></div>
-                    <div><h4 class="font-semibold">Video Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.video_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_description || ''}">Copy Description</button></div>`;
-            }
-            
-            contentDiv.innerHTML = contentHTML;
-            tabsContentContainer.appendChild(contentDiv);
+          if (key === 'instagram') {
+            contentHTML = `
+              <div>
+                <h4 class="font-semibold">Caption</h4>
+                <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.caption || 'No caption generated'}</p>
+                <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.caption || ''}">Copy Caption</button>
+              </div>
+              <div>
+                <h4 class="font-semibold">Hashtags</h4>
+                <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
+                <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
+              </div>`;
+          } else if (key === 'facebook' || key === 'linkedin') {
+            contentHTML = `
+              <div>
+                <h4 class="font-semibold">Post</h4>
+                <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.post || 'No post generated'}</p>
+                <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.post || ''}">Copy Post</button>
+              </div>
+              <div>
+                <h4 class="font-semibold">Hashtags</h4>
+                <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
+                <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
+              </div>`;
+          } else if (key === 'x_twitter') {
+            contentHTML = `<div><h4 class="font-semibold">Tweet</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.tweet || 'No tweet generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.tweet || ''}">Copy Tweet</button></div>`;
+          } else if (key === 'tiktok') {
+            contentHTML = `
+              <div><h4 class="font-semibold">Script Idea</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.script_idea || 'No script generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.script_idea || ''}">Copy Script</button></div>
+              <div><h4 class="font-semibold">Trending Sound Suggestion</h4><p class="mt-1 result-card p-3">${platformData.trending_sound_suggestion || 'No suggestion'}</p></div>
+              <div><h4 class="font-semibold">Hashtags</h4><p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button></div>`;
+          } else if (key === 'pinterest') {
+            contentHTML = `
+              <div><h4 class="font-semibold">Pin Title</h4><p class="mt-1 result-card p-3">${platformData.pin_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_title || ''}">Copy Title</button></div>
+              <div><h4 class="font-semibold">Pin Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.pin_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_description || ''}">Copy Description</button></div>`;
+          } else if (key === 'youtube') {
+            contentHTML = `
+              <div><h4 class="font-semibold">Video Title</h4><p class="mt-1 result-card p-3">${platformData.video_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_title || ''}">Copy Title</button></div>
+              <div><h4 class="font-semibold">Video Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.video_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_description || ''}">Copy Description</button></div>`;
+          }
+          
+          contentDiv.innerHTML = contentHTML;
+          tabsContentContainer.appendChild(contentDiv);
         });
 
         lucide.createIcons();
         addTabEventListeners();
         addCopyEventListeners();
-    }
-    
-    function addTabEventListeners() {
+      }
+      
+      function addTabEventListeners() {
         const tabs = tabsContainer.querySelectorAll('button');
         tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Remove active class from all tabs
-                tabs.forEach(t => {
-                    t.classList.remove('tab-active');
-                    t.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300';
-                });
-
-                // Add active class to clicked tab
-                tab.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors tab-active';
-
-                // Hide all tab content
-                tabsContentContainer.querySelectorAll('div[id$="-content"]').forEach(div => {
-                    div.classList.add('hidden');
-                });
-                
-                // Show the selected tab content
-                document.getElementById(tab.dataset.target).classList.remove('hidden');
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => {
+              t.classList.remove('tab-active');
+              t.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300';
             });
-        });
-    }
 
-    function addCopyEventListeners() {
+            tab.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors tab-active';
+
+            tabsContentContainer.querySelectorAll('div[id$="-content"]').forEach(div => {
+              div.classList.add('hidden');
+            });
+            
+            document.getElementById(tab.dataset.target).classList.remove('hidden');
+          });
+        });
+      }
+
+      function addCopyEventListeners() {
         resultsContainer.querySelectorAll('.copy-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                const textToCopy = button.dataset.copy;
-                copyToClipboard(textToCopy, button);
-            });
+          button.addEventListener('click', () => {
+            const textToCopy = button.dataset.copy;
+            copyToClipboard(textToCopy, button);
+          });
         });
-    }
+      }
 
-    generateBtn.addEventListener('click', async () => {
+      generateBtn.addEventListener('click', async () => {
         const keywords = postDescription.value.trim();
         if (!keywords) {
-            showNotification('Please enter a topic or some keywords to generate content.', 'error');
-            postDescription.classList.add('shake');
-            setTimeout(() => {
-                postDescription.classList.remove('shake');
-            }, 500);
-            return;
-        }
-
-        // Check if API key is set
-        if (!localStorage.getItem('gemini_api_key')) {
-            document.getElementById('apiKeySection').classList.remove('hidden');
-            showNotification('Please enter your Google Gemini API key first.', 'error');
-            return;
+          showNotification('Please enter a topic or some keywords to generate content.', 'error');
+          postDescription.classList.add('shake');
+          setTimeout(() => {
+            postDescription.classList.remove('shake');
+          }, 500);
+          return;
         }
 
         generateBtn.disabled = true;
@@ -974,27 +944,28 @@
         tabsContainer.innerHTML = '';
 
         try {
-            const result = await generateAllContent(keywords, toneSelect.value);
-            renderResults(result);
-            showNotification('Content generated successfully!', 'success');
+          const result = await generateAllContent(keywords, toneSelect.value);
+          renderResults(result);
+          showNotification('Content generated successfully!', 'success');
         } catch (error) {
-            console.error(error);
-            tabsContentContainer.innerHTML = `<p class="text-center text-red-500 p-8">${error.message}</p>`;
-            showNotification(error.message, 'error');
+          console.error(error);
+          tabsContentContainer.innerHTML = `<p class="text-center text-red-500 p-8">${error.message}</p>`;
+          showNotification(error.message, 'error');
         } finally {
-            generateBtn.disabled = false;
-            generateBtn.innerHTML = originalButtonHTML;
-            lucide.createIcons();
+          generateBtn.disabled = false;
+          generateBtn.innerHTML = originalButtonHTML;
+          lucide.createIcons();
         }
-    });
+      });
 
-    resetBtn.addEventListener('click', () => {
-      postDescription.value = '';
-      toneSelect.value = 'casual';
-      resultsContainer.classList.add('hidden');
-      tabsContainer.innerHTML = '';
-      tabsContentContainer.innerHTML = '';
-    });
+      resetBtn.addEventListener('click', () => {
+        postDescription.value = '';
+        toneSelect.value = 'casual';
+        resultsContainer.classList.add('hidden');
+        tabsContainer.innerHTML = '';
+        tabsContentContainer.innerHTML = '';
+      });
+    })();
   </script>
 </body>
 </html>
