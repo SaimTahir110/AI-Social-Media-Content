@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Social Media Content Generator to create engaging posts, captions, scripts, and hashtags for Instagram, Facebook, X, LinkedIn, TikTok, and more. Your one-stop solution for social media marketing.">
+  <meta name="keywords" content="ai content generator, social media marketing, instagram posts, facebook content, twitter generator, tiktok scripts, linkedin articles, content creation tool">
+  <meta name="author" content="AI Social Media Content Generator">
+  <title>PostPilot - AI Content Co-Pilot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+        --brand-color-1: #4f46e5; /* indigo-600 */
+        --brand-color-2: #14b8a6; /* teal-500 */
+    }
+    .tab-active { 
+        border-color: var(--brand-color-1); 
+        background-color: var(--brand-color-1);
+        color: white;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+    .result-card { border: 1px solid #e5e7eb; }
+    .dark .result-card { border-color: #4b5563; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader {
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid var(--brand-color-1);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+    }
+    .ad-placeholder {
+        border: 2px dashed #cbd5e1;
+        background-color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.875rem;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+    }
+    .dark .ad-placeholder {
+        border-color: #4b5563;
+        background-color: #1f2937;
+        color: #6b7280;
+    }
+    .copy-btn {
+        transition: all 0.2s ease-in-out;
+    }
+    .copy-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .shake {
+        animation: shake 0.5s ease-in-out;
+    }
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    .nav-link {
+      position: relative;
+      padding: 0.5rem 1rem;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      background-color: rgba(79, 70, 229, 0.1);
+    }
+    .nav-link.active {
+      color: var(--brand-color-1);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--brand-color-1);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: white;
+      padding: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .mobile-menu.open {
+      display: flex;
+    }
+    .dark .mobile-menu {
+      background-color: #1f2937;
+    }
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-button {
+        display: block;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 antialiased font-[Inter]">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-3">
+            <a href="#" class="flex items-center gap-2" onclick="navigateTo('home')">
+              <div class="w-10 h-10 bg-gradient-to-r from-[var(--brand-color-1)] to-[var(--brand-color-2)] rounded-lg flex items-center justify-center text-white font-bold text-lg">P</div>
+              <span class="text-lg font-semibold">PostPilot</span>
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="desktop-nav hidden md:flex items-center space-x-1">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="about">About Us</a>
+            <a href="#" class="nav-link" data-page="contact">Contact Us</a>
+            <a href="#" class="nav-link" data-page="blog">Blog</a>
+            <a href="#" class="nav-link" data-page="faq">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <button id="darkToggle" aria-label="toggle theme" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+              <i data-lucide="moon" class="w-5 h-5"></i>
+            </button>
+            
+            <!-- Mobile menu button -->
+            <button id="mobileMenuButton" class="mobile-menu-button p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 md:hidden">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="mobile-menu">
+          <a href="#" class="nav-link active py-2" data-page="home">Home</a>
+          <a href="#" class="nav-link py-2" data-page="about">About Us</a>
+          <a href="#" class="nav-link py-2" data-page="contact">Contact Us</a>
+          <a href="#" class="nav-link py-2" data-page="blog">Blog</a>
+          <a href="#" class="nav-link py-2" data-page="faq">FAQ</a>
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="#" class="nav-link py-2 text-sm" data-page="privacy">Privacy Policy</a>
+            <a href="#" class="nav-link py-2 text-sm" data-page="terms">Terms & Conditions</a>
+            <a href="#" class="nav-link py-2 text-sm" data-page="cookies">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Home Page -->
+      <div id="home-page" class="page active">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="space-y-8">
+            
+            <div class="text-center">
+              <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+                The Ultimate AI Social Media <span class="text-[var(--brand-color-1)]">Content</span> Studio
+              </h1>
+              <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+                Generate brilliant, platform-optimized content for all your social networks in seconds.
+              </p>
+            </div>
+            
+            <!-- Ad Placeholder 1 -->
+            <div class="ad-placeholder h-24">Header Ad Placement (e.g., 728x90)</div>
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+              <div id="apiKeySection" class="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                <label for="apiKey" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Google Gemini API Key</label>
+                <div class="flex gap-2">
+                  <input type="password" id="apiKey" placeholder="Enter your Google Gemini API key" class="flex-1 p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-color-1)] dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+                  <button id="saveApiKey" class="px-4 py-2 bg-[var(--brand-color-1)] text-white rounded-lg hover:opacity-90">Save</button>
+                </div>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Your API key is stored locally in your browser and never sent to our servers. <a href="AIzaSyDsN5tMS_NWTmyIUP8qVN8yf5YRqS12m5E" target="_blank" class="text-[var(--brand-color-1)] underline">Get your API key</a></p>
+              </div>
+              
+              <div>
+                <div class="mb-4">
+                  <label for="postDescription" class="block text-sm font-medium text-gray-700 dark:text-gray-300">What's your content about? (Keywords/Topic)</label>
+                  <input type="text" id="postDescription" placeholder="e.g., benefits of morning yoga, new smartphone review, homemade pizza recipe" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-color-1)] dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+                </div>
+                <div>
+                  <label for="tone" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Choose a Tone</label>
+                  <select id="tone" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-color-1)] dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    <option value="casual">Casual & Friendly</option>
+                    <option value="professional">Professional & Authoritative</option>
+                    <option value="inspirational">Inspirational & Uplifting</option>
+                    <option value="humorous">Witty & Humorous</option>
+                    <option value="informative">Informative & Educational</option>
+                    <option value="luxurious">Luxurious & Premium</option>
+                  </select>
+                </div>
+                <div class="flex gap-4 mt-6">
+                  <button id="generateBtn" class="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--brand-color-1)] to-[var(--brand-color-2)] text-white rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 font-semibold shadow-md text-base">
+                      <i data-lucide="sparkles" class="w-5 h-5"></i> Generate All Content
+                  </button>
+                  <button id="resetBtn" class="px-4 py-2 border rounded-lg dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">Reset</button>
+                </div>
+              </div>
+              
+              <div id="resultsContainer" class="mt-8 hidden">
+                  <div class="border-b border-gray-200 dark:border-gray-700">
+                      <nav id="tabsContainer" class="-mb-px flex space-x-4 overflow-x-auto" aria-label="Tabs">
+                          <!-- Tabs will be dynamically inserted here -->
+                      </nav>
+                  </div>
+
+                  <div id="tabsContentContainer" class="mt-5">
+                      <!-- Tab content will be dynamically inserted here -->
+                  </div>
+              </div>
+            </div>
+
+            <!-- Ad Placeholder 2 -->
+            <div class="ad-placeholder h-48">Mid-Content Ad Placement (e.g., Responsive Ad Unit)</div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- About Us Page -->
+      <div id="about-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">About PostPilot</h1>
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="prose dark:prose-invert max-w-none">
+              <p class="text-lg">PostPilot is an AI-powered content generation tool designed to help social media managers, marketers, and content creators produce high-quality, platform-optimized content quickly and efficiently.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">Our Mission</h2>
+              <p>We believe that creating engaging social media content shouldn't be a time-consuming struggle. Our mission is to empower creators with AI tools that enhance creativity rather than replace it.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">How It Works</h2>
+              <p>Using advanced AI models from Google Gemini, PostPilot analyzes your content needs and generates tailored posts for various social media platforms including Instagram, Facebook, Twitter, LinkedIn, TikTok, and more.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">Our Team</h2>
+              <p>PostPilot is developed by Saim Tahir and a dedicated team of AI enthusiasts and content experts who understand the challenges of modern social media management.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Us Page -->
+      <div id="contact-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Contact Us</h1>
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h2 class="text-xl font-semibold mb-4">Get in Touch</h2>
+                <p class="mb-6">Have questions or feedback? We'd love to hear from you. Reach out to us through any of the following channels:</p>
+                
+                <div class="space-y-4">
+                  <div class="flex items-start">
+                    <i data-lucide="mail" class="w-5 h-5 mt-1 mr-3 text-[var(--brand-color-1)]"></i>
+                    <div>
+                      <h3 class="font-semibold">Email</h3>
+                      <p>support@postpilot.com</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start">
+                    <i data-lucide="message-circle" class="w-5 h-5 mt-1 mr-3 text-[var(--brand-color-1)]"></i>
+                    <div>
+                      <h3 class="font-semibold">Social Media</h3>
+                      <p>@postpilot on all platforms</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start">
+                    <i data-lucide="clock" class="w-5 h-5 mt-1 mr-3 text-[var(--brand-color-1)]"></i>
+                    <div>
+                      <h3 class="font-semibold">Response Time</h3>
+                      <p>We typically respond within 24 hours</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h2 class="text-xl font-semibold mb-4">Send a Message</h2>
+                <form class="space-y-4">
+                  <div>
+                    <label for="name" class="block text-sm font-medium mb-1">Your Name</label>
+                    <input type="text" id="name" class="w-full p-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                  </div>
+                  
+                  <div>
+                    <label for="email" class="block text-sm font-medium mb-1">Email Address</label>
+                    <input type="email" id="email" class="w-full p-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                  </div>
+                  
+                  <div>
+                    <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                    <textarea id="message" rows="4" class="w-full p-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"></textarea>
+                  </div>
+                  
+                  <button type="submit" class="px-4 py-2 bg-[var(--brand-color-1)] text-white rounded-lg hover:opacity-90">Send Message</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Page -->
+      <div id="blog-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Blog</h1>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Blog Post 1 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+              <div class="h-48 bg-gray-200 dark:bg-gray-700"></div>
+              <div class="p-6">
+                <h2 class="text-xl font-semibold mb-2">10 Tips for Creating Engaging Social Media Content</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Learn how to boost your engagement with these proven strategies.</p>
+                <a href="#" class="text-[var(--brand-color-1)] font-medium">Read more →</a>
+              </div>
+            </div>
+            
+            <!-- Blog Post 2 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+              <div class="h-48 bg-gray-200 dark:bg-gray-700"></div>
+              <div class="p-6">
+                <h2 class="text-xl font-semibold mb-2">How AI is Revolutionizing Content Creation</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Discover the ways AI tools are changing the content landscape.</p>
+                <a href="#" class="text-[var(--brand-color-1)] font-medium">Read more →</a>
+              </div>
+            </div>
+            
+            <!-- Blog Post 3 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+              <div class="h-48 bg-gray-200 dark:bg-gray-700"></div>
+              <div class="p-6">
+                <h2 class="text-xl font-semibold mb-2">Platform-Specific Content Strategies</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Tailor your content for each social media platform's unique audience.</p>
+                <a href="#" class="text-[var(--brand-color-1)] font-medium">Read more →</a>
+              </div>
+            </div>
+            
+            <!-- Blog Post 4 -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+              <div class="h-48 bg-gray-200 dark:bg-gray-700"></div>
+              <div class="p-6">
+                <h2 class="text-xl font-semibold mb-2">Measuring Social Media ROI</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Learn how to track and analyze your social media performance.</p>
+                <a href="#" class="text-[var(--brand-color-1)] font-medium">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Page -->
+      <div id="faq-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Frequently Asked Questions</h1>
+          
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="space-y-6">
+              <div>
+                <h2 class="text-xl font-semibold mb-2">How does PostPilot work?</h2>
+                <p class="text-gray-600 dark:text-gray-400">PostPilot uses advanced AI models to generate social media content based on your input. Simply describe your content needs, select a tone, and our AI will create platform-optimized posts for you.</p>
+              </div>
+              
+              <div>
+                <h2 class="text-xl font-semibold mb-2">Is my data secure?</h2>
+                <p class="text-gray-600 dark:text-gray-400">Yes, we take data security seriously. Your API key is stored locally in your browser and never sent to our servers. Generated content is processed by Google's secure API services.</p>
+              </div>
+              
+              <div>
+                <h2 class="text-xl font-semibold mb-2">What social media platforms does PostPilot support?</h2>
+                <p class="text-gray-600 dark:text-gray-400">PostPilot generates content for Instagram, Facebook, Twitter, LinkedIn, TikTok, Pinterest, and YouTube. Each platform gets tailored content that matches its unique format and audience expectations.</p>
+              </div>
+              
+              <div>
+                <h2 class="text-xl font-semibold mb-2">Do I need a Google Gemini API key?</h2>
+                <p class="text-gray-600 dark:text-gray-400">Yes, PostPilot uses Google's Gemini API to generate content. You'll need to provide your own API key, which is used directly between your browser and Google's servers.</p>
+              </div>
+              
+              <div>
+                <h2 class="text-xl font-semibold mb-2">Is there a free trial?</h2>
+                <p class="text-gray-600 dark:text-gray-400">PostPilot itself is free to use. However, Google's Gemini API may have usage costs depending on your usage volume. Check Google's pricing for details.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy Policy Page -->
+      <div id="privacy-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Privacy Policy</h1>
+          
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="prose dark:prose-invert max-w-none">
+              <p class="text-lg">Last updated: [Date]</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">1. Information We Collect</h2>
+              <p>PostPilot is designed with privacy in mind. We do not collect personal information through our website. The Google Gemini API key you provide is stored locally in your browser and is not transmitted to our servers.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">2. How We Use Information</h2>
+              <p>Since we do not collect personal data, we have no information to use or share. Content generation happens between your browser and Google's API services directly.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">3. Cookies</h2>
+              <p>We use minimal cookies only for essential website functionality, such as remembering your theme preference (light/dark mode).</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">4. Third-Party Services</h2>
+              <p>Our service integrates with Google's Gemini API. Your use of Google's services is subject to Google's privacy policy.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">5. Changes to This Policy</h2>
+              <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">6. Contact Us</h2>
+              <p>If you have any questions about this Privacy Policy, please contact us at privacy@postpilot.com.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms and Conditions Page -->
+      <div id="terms-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Terms and Conditions</h1>
+          
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="prose dark:prose-invert max-w-none">
+              <p class="text-lg">Please read these Terms and Conditions carefully before using PostPilot.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">1. Acceptance of Terms</h2>
+              <p>By accessing and using PostPilot, you accept and agree to be bound by the terms and provision of this agreement.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">2. Use License</h2>
+              <p>Permission is granted to temporarily use PostPilot for personal and commercial purposes. This is the grant of a license, not a transfer of title.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">3. Disclaimer</h2>
+              <p>The materials on PostPilot are provided on an 'as is' basis. PostPilot makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">4. Limitations</h2>
+              <p>In no event shall PostPilot or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on PostPilot.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">5. Accuracy of Materials</h2>
+              <p>The materials appearing on PostPilot could include technical, typographical, or photographic errors. PostPilot does not warrant that any of the materials on its website are accurate, complete or current.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">6. Modifications</h2>
+              <p>PostPilot may revise these terms of service for its website at any time without notice. By using this website you are agreeing to be bound by the then current version of these terms of service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cookies Page -->
+      <div id="cookies-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-bold text-center mb-8">Cookies Policy</h1>
+          
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
+            <div class="prose dark:prose-invert max-w-none">
+              <p class="text-lg">Last updated: [Date]</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">1. What Are Cookies</h2>
+              <p>As is common practice with almost all professional websites, this site uses cookies, which are tiny files that are downloaded to your computer, to improve your experience.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">2. How We Use Cookies</h2>
+              <p>We use cookies for the following purposes:</p>
+              <ul>
+                <li>To remember your theme preference (light or dark mode)</li>
+                <li>To maintain your session state as you navigate our site</li>
+                <li>To provide a better user experience</li>
+              </ul>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">3. Disabling Cookies</h2>
+              <p>You can prevent the setting of cookies by adjusting the settings on your browser. Be aware that disabling cookies will affect the functionality of this and many other websites that you visit.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">4. Third-Party Cookies</h2>
+              <p>In some special cases, we also use cookies provided by trusted third parties. Our site uses Google Analytics which is one of the most widespread and trusted analytics solutions on the web.</p>
+              
+              <h2 class="text-2xl font-semibold mt-8 mb-4">5. More Information</h2>
+              <p>Hopefully, that has clarified things for you. If you are looking for more information, you can contact us through one of our preferred contact methods.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold mb-4">PostPilot</h3>
+            <p class="text-gray-600 dark:text-gray-400">AI-powered social media content generation for modern creators and marketers.</p>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li><a href="#" data-page="home" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Home</a></li>
+              <li><a href="#" data-page="about" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">About Us</a></li>
+              <li><a href="#" data-page="contact" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Contact</a></li>
+              <li><a href="#" data-page="blog" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Blog</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Legal</h3>
+            <ul class="space-y-2">
+              <li><a href="#" data-page="privacy" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Privacy Policy</a></li>
+              <li><a href="#" data-page="terms" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Terms & Conditions</a></li>
+              <li><a href="#" data-page="cookies" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">Cookies</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Connect</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">
+                <i data-lucide="twitter" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">
+                <i data-lucide="facebook" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-[var(--brand-color-1)]">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700 text-center">
+          <p class="text-sm text-gray-600 dark:text-gray-400">© <span id="year"></span> PostPilot - AI Content Co-Pilot</p>
+          <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Developed by: Saim Tahir</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Navigation functionality
+    function navigateTo(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Show the selected page
+      document.getElementById(`${pageId}-page`).classList.add('active');
+      
+      // Update active navigation link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Close mobile menu if open
+      document.getElementById('mobileMenu').classList.remove('open');
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    // Set up navigation event listeners
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pageId = link.getAttribute('data-page');
+        navigateTo(pageId);
+      });
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuButton').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    // Check for saved API key
+    let apiKey = localStorage.getItem('gemini_api_key');
+    if (apiKey) {
+      document.getElementById('apiKey').value = apiKey;
+      document.getElementById('apiKeySection').classList.add('hidden');
+    }
+
+    // Dark mode toggle
+    const dt = document.getElementById('darkToggle');
+    // Set initial icon based on current theme
+    if (document.documentElement.classList.contains('dark')) {
+      dt.innerHTML = '<i data-lucide="sun" class="w-5 h-5"></i>';
+    } else {
+      dt.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i>';
+    }
+    lucide.createIcons();
+    
+    dt.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      dt.innerHTML = document.documentElement.classList.contains('dark') ? '<i data-lucide="sun" class="w-5 h-5"></i>' : '<i data-lucide="moon" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    });
+
+    // Set current year in footer
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Save API key
+    document.getElementById('saveApiKey').addEventListener('click', () => {
+      const key = document.getElementById('apiKey').value.trim();
+      if (key) {
+        localStorage.setItem('gemini_api_key', key);
+        document.getElementById('apiKeySection').classList.add('hidden');
+        showNotification('API key saved successfully!', 'success');
+      } else {
+        showNotification('Please enter a valid API key', 'error');
+        document.getElementById('apiKey').classList.add('shake');
+        setTimeout(() => {
+          document.getElementById('apiKey').classList.remove('shake');
+        }, 500);
+      }
+    });
+
+    // Main app elements
+    const generateBtn = document.getElementById('generateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const tabsContainer = document.getElementById('tabsContainer');
+    const tabsContentContainer = document.getElementById('tabsContentContainer');
+    const postDescription = document.getElementById('postDescription');
+    const toneSelect = document.getElementById('tone');
+    
+    const originalButtonHTML = generateBtn.innerHTML;
+
+    // Show notification function
+    function showNotification(message, type = 'info') {
+      // Remove any existing notifications
+      const existingNotification = document.querySelector('.notification');
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+      
+      const notification = document.createElement('div');
+      notification.className = `notification fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg z-50 fade-in ${
+        type === 'error' ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' : 
+        type === 'success' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+        'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+      }`;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      // Auto remove after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('fade-in');
+        notification.classList.add('fade-out');
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 300);
+      }, 3000);
+    }
+
+    const showLoading = (element) => {
+        element.innerHTML = `<div class="w-full flex justify-center items-center p-8"><div class="loader"></div></div>`;
+    };
+
+    const copyToClipboard = (text, button) => {
+        const originalText = button.textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            button.textContent = 'Copied!';
+            button.classList.add('bg-green-500', 'text-white');
+            setTimeout(() => { 
+                button.textContent = originalText;
+                button.classList.remove('bg-green-500', 'text-white');
+            }, 2000);
+        }).catch(err => {
+            console.error('Copy failed', err);
+            button.textContent = 'Failed!';
+            setTimeout(() => { button.textContent = originalText }, 2000);
+        });
+    };
+
+    async function callGemini(payload) {
+        const apiKey = localStorage.getItem('gemini_api_key');
+        if (!apiKey) {
+            throw new Error("API key not found. Please enter your Google Gemini API key.");
+        }
+        
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+        let response;
+        let retries = 3;
+        let delay = 1000;
+        
+        for (let i = 0; i < retries; i++) {
+            try {
+                response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (!result || !result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                        throw new Error("Empty response from AI.");
+                    }
+                    return result.candidates[0].content.parts[0].text;
+                } else {
+                    // Handle API errors
+                    const errorData = await response.json();
+                    const errorMsg = errorData.error?.message || `API error: ${response.status}`;
+                    throw new Error(errorMsg);
+                }
+            } catch (error) {
+                console.error("Fetch error on attempt " + (i+1) + ":", error);
+                if (i === retries - 1) {
+                    throw error;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; // Exponential backoff
+            }
+        }
+    }
+
+    async function generateAllContent(keywords, tone) {
+        const systemPrompt = "You are a world-class social media strategist and content creator. Generate a comprehensive content package for multiple platforms based on the user's topic and tone. Respond ONLY with a valid JSON object matching the requested schema. Do not include markdown formatting like ```json.";
+        const userQuery = `Topic/Keywords: "${keywords}"\nTone: "${tone}"\n\nGenerate content for the following platforms: Instagram, Facebook, X (Twitter), LinkedIn, TikTok, Pinterest, and a YouTube video idea.`;
+        
+        const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        instagram: {
+                            type: "OBJECT",
+                            properties: {
+                                caption: { type: "STRING" },
+                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                            }
+                        },
+                        facebook: {
+                            type: "OBJECT",
+                            properties: {
+                                post: { type: "STRING" },
+                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                            }
+                        },
+                        x_twitter: { type: "OBJECT", properties: { tweet: { type: "STRING" } } },
+                        linkedin: {
+                            type: "OBJECT",
+                            properties: {
+                                post: { type: "STRING" },
+                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                            }
+                        },
+                        tiktok: {
+                            type: "OBJECT",
+                            properties: {
+                                script_idea: { type: "STRING" },
+                                trending_sound_suggestion: { type: "STRING" },
+                                hashtags: { type: "ARRAY", items: { type: "STRING" } }
+                            }
+                        },
+                        pinterest: {
+                            type: "OBJECT",
+                            properties: {
+                                pin_title: { type: "STRING" },
+                                pin_description: { type: "STRING" }
+                            }
+                        },
+                        youtube: {
+                            type: "OBJECT",
+                            properties: {
+                                video_title: { type: "STRING" },
+                                video_description: { type: "STRING" }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const jsonString = await callGemini(payload);
+        try {
+            // Clean the JSON string in case the model returns markdown
+            let cleanJson = jsonString.trim();
+            if (cleanJson.startsWith('```json')) {
+                cleanJson = cleanJson.replace(/```json\s*/, '').replace(/\s*```$/, '');
+            }
+            return JSON.parse(cleanJson);
+        } catch (e) {
+            console.error("Failed to parse JSON response:", e, "Raw response:", jsonString);
+            throw new Error("The AI returned an invalid format. Please try again.");
+        }
+    }
+    
+    const PLATFORM_CONFIG = {
+        instagram: { icon: 'instagram', label: 'Instagram' },
+        facebook: { icon: 'facebook', label: 'Facebook' },
+        x_twitter: { icon: 'twitter', label: 'X (Twitter)' },
+        linkedin: { icon: 'linkedin', label: 'LinkedIn' },
+        tiktok: { icon: 'music-2', label: 'TikTok' },
+        pinterest: { icon: 'pinterest', label: 'Pinterest' },
+        youtube: { icon: 'youtube', label: 'YouTube' }
+    };
+
+    function renderResults(data) {
+        tabsContainer.innerHTML = '';
+        tabsContentContainer.innerHTML = '';
+
+        Object.keys(data).forEach((key, index) => {
+            const config = PLATFORM_CONFIG[key];
+            if (!config || !data[key]) return;
+
+            // Create Tab Button
+            const tabButton = document.createElement('button');
+            tabButton.className = `flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors ${index === 0 ? 'tab-active' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'}`;
+            tabButton.dataset.target = `${key}-content`;
+            tabButton.innerHTML = `<i data-lucide="${config.icon}" class="w-4 h-4"></i> ${config.label}`;
+            tabsContainer.appendChild(tabButton);
+
+            // Create Tab Content
+            const contentDiv = document.createElement('div');
+            contentDiv.id = `${key}-content`;
+            contentDiv.className = `space-y-4 ${index !== 0 ? 'hidden' : ''}`;
+            
+            let contentHTML = '';
+            const platformData = data[key];
+
+            if (key === 'instagram') {
+                contentHTML = `
+                    <div>
+                        <h4 class="font-semibold">Caption</h4>
+                        <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.caption || 'No caption generated'}</p>
+                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.caption || ''}">Copy Caption</button>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Hashtags</h4>
+                        <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
+                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
+                    </div>`;
+            } else if (key === 'facebook' || key === 'linkedin') {
+                 contentHTML = `
+                    <div>
+                        <h4 class="font-semibold">Post</h4>
+                        <p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.post || 'No post generated'}</p>
+                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.post || ''}">Copy Post</button>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Hashtags</h4>
+                        <p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p>
+                        <button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button>
+                    </div>`;
+            } else if (key === 'x_twitter') {
+                contentHTML = `<div><h4 class="font-semibold">Tweet</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.tweet || 'No tweet generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.tweet || ''}">Copy Tweet</button></div>`;
+            } else if (key === 'tiktok') {
+                 contentHTML = `
+                    <div><h4 class="font-semibold">Script Idea</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.script_idea || 'No script generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.script_idea || ''}">Copy Script</button></div>
+                    <div><h4 class="font-semibold">Trending Sound Suggestion</h4><p class="mt-1 result-card p-3">${platformData.trending_sound_suggestion || 'No suggestion'}</p></div>
+                    <div><h4 class="font-semibold">Hashtags</h4><p class="mt-1 result-card p-3 text-indigo-500">${platformData.hashtags ? platformData.hashtags.join(' ') : ''}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.hashtags ? platformData.hashtags.join(' ') : ''}">Copy Hashtags</button></div>`;
+            } else if (key === 'pinterest') {
+                contentHTML = `
+                    <div><h4 class="font-semibold">Pin Title</h4><p class="mt-1 result-card p-3">${platformData.pin_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_title || ''}">Copy Title</button></div>
+                    <div><h4 class="font-semibold">Pin Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.pin_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.pin_description || ''}">Copy Description</button></div>`;
+            } else if (key === 'youtube') {
+                contentHTML = `
+                    <div><h4 class="font-semibold">Video Title</h4><p class="mt-1 result-card p-3">${platformData.video_title || 'No title generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_title || ''}">Copy Title</button></div>
+                    <div><h4 class="font-semibold">Video Description</h4><p class="mt-1 result-card p-3 whitespace-pre-wrap">${platformData.video_description || 'No description generated'}</p><button class="copy-btn mt-2 text-sm py-1 px-3 bg-gray-200 dark:bg-gray-600 rounded-md" data-copy="${platformData.video_description || ''}">Copy Description</button></div>`;
+            }
+            
+            contentDiv.innerHTML = contentHTML;
+            tabsContentContainer.appendChild(contentDiv);
+        });
+
+        lucide.createIcons();
+        addTabEventListeners();
+        addCopyEventListeners();
+    }
+    
+    function addTabEventListeners() {
+        const tabs = tabsContainer.querySelectorAll('button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300';
+                });
+
+                // Add active class to clicked tab
+                tab.className = 'flex items-center gap-2 py-2 px-3 font-medium text-sm rounded-t-lg border-b-2 transition-colors tab-active';
+
+                // Hide all tab content
+                tabsContentContainer.querySelectorAll('div[id$="-content"]').forEach(div => {
+                    div.classList.add('hidden');
+                });
+                
+                // Show the selected tab content
+                document.getElementById(tab.dataset.target).classList.remove('hidden');
+            });
+        });
+    }
+
+    function addCopyEventListeners() {
+        resultsContainer.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const textToCopy = button.dataset.copy;
+                copyToClipboard(textToCopy, button);
+            });
+        });
+    }
+
+    generateBtn.addEventListener('click', async () => {
+        const keywords = postDescription.value.trim();
+        if (!keywords) {
+            showNotification('Please enter a topic or some keywords to generate content.', 'error');
+            postDescription.classList.add('shake');
+            setTimeout(() => {
+                postDescription.classList.remove('shake');
+            }, 500);
+            return;
+        }
+
+        // Check if API key is set
+        if (!localStorage.getItem('gemini_api_key')) {
+            document.getElementById('apiKeySection').classList.remove('hidden');
+            showNotification('Please enter your Google Gemini API key first.', 'error');
+            return;
+        }
+
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = '<div class="loader"></div> Generating...';
+        resultsContainer.classList.remove('hidden');
+        showLoading(tabsContentContainer);
+        tabsContainer.innerHTML = '';
+
+        try {
+            const result = await generateAllContent(keywords, toneSelect.value);
+            renderResults(result);
+            showNotification('Content generated successfully!', 'success');
+        } catch (error) {
+            console.error(error);
+            tabsContentContainer.innerHTML = `<p class="text-center text-red-500 p-8">${error.message}</p>`;
+            showNotification(error.message, 'error');
+        } finally {
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = originalButtonHTML;
+            lucide.createIcons();
+        }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      postDescription.value = '';
+      toneSelect.value = 'casual';
+      resultsContainer.classList.add('hidden');
+      tabsContainer.innerHTML = '';
+      tabsContentContainer.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
